@@ -1,0 +1,16 @@
+table {
+    border-collapse: collapse;
+    width: 60%;
+    font-family: serif;
+}
+th, td {
+    border: 1px solid black;
+    padding: 5px;
+    font-size: 16px;
+}
+th {
+    text-align: center;
+}
+td {
+    text-align: left;
+}

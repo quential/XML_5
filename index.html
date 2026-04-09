@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>XML в HTML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+    var xmlText = `
+    <items>
+        <element name="Компьютер" value="Intel Core Duo"/>
+        <element name="Монитор" value="Dell 23'"/>
+        <element name="Компьютер" value="Intel Core i5"/>
+        <element name="Компьютер" value="Intel Core i7"/>
+        <element name="Принтер" value="LBP 2900"/>
+        <element name="Монитор" value="HP 21'"/>
+        <element name="Принтер" value="Canon 3211"/>
+    </items>
+    `;
+    var parser = new DOMParser();
+    var xmlDoc = parser.parseFromString(xmlText, "text/xml");
+    var items = xmlDoc.getElementsByTagName("element");
+    var tableHTML = '<table>';
+
+    tableHTML += '<tr><th colspan="2">Всего элементов: ' + items.length + '</th></tr>';
+
+    tableHTML += '<tr><th>Тип</th><th>Наименование</th></tr>';
+
+    for (var i = 0; i < items.length; i++) {
+        var name = items[i].getAttribute("name");
+        var value = items[i].getAttribute("value");
+
+        var bgColor = "";
+        if (i % 2 !== 0) {
+            bgColor = 'style="background-color: #cccccc;"';
+        }
+
+        tableHTML += '<tr ' + bgColor + '>';
+        tableHTML += '<td>' + name + '</td>';
+        tableHTML += '<td>' + value + '</td>';
+        tableHTML += '</tr>';
+    }
+
+    tableHTML += '</table>';
+
+    document.write(tableHTML);
+</script>
+</body>
+</html>
